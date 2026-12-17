@@ -1,0 +1,12 @@
+{
+  "domain": "zepp_health",
+  "name": "Zepp Health (Amazfit)",
+  "codeowners": ["@claudio-cesaroni"],
+  "config_flow": true,
+  "documentation": "https://github.com/claudio-cesaroni/ha-zepp-health",
+  "issue_tracker": "https://github.com/claudio-cesaroni/ha-zepp-health/issues",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "0.1.0"
+}

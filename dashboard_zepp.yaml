@@ -1,0 +1,81 @@
+# Dashboard Zepp Health: Impostazioni > Dashboard > Aggiungi dashboard >
+# "Nuova dashboard da zero" > ⋮ > Modifica > ⋮ > Editor di configurazione YAML > incolla.
+title: Salute
+views:
+  - title: Oggi
+    path: salute
+    icon: mdi:heart-pulse
+    cards:
+      - type: grid
+        columns: 3
+        square: false
+        cards:
+          - type: gauge
+            entity: sensor.amazfit_t_rex_3_passi
+            name: Passi
+            min: 0
+            max: 10000
+            severity: {green: 8000, yellow: 4000, red: 0}
+          - type: entity
+            entity: sensor.amazfit_t_rex_3_frequenza_cardiaca
+            name: Battito
+          - type: entity
+            entity: sensor.amazfit_t_rex_3_spo2
+            name: SpO2
+          - type: entity
+            entity: sensor.amazfit_t_rex_3_stress
+            name: Stress
+          - type: entity
+            entity: sensor.amazfit_t_rex_3_frequenza_a_riposo
+            name: FC a riposo
+          - type: entity
+            entity: sensor.amazfit_t_rex_3_pai
+            name: PAI
+      - type: entities
+        title: Sonno di stanotte
+        entities:
+          - entity: sensor.amazfit_t_rex_3_sonno_totale
+            name: Totale
+          - entity: sensor.amazfit_t_rex_3_sonno_profondo
+            name: Profondo
+          - entity: sensor.amazfit_t_rex_3_sonno_leggero
+            name: Leggero
+          - entity: sensor.amazfit_t_rex_3_sonno_rem
+            name: REM
+          - entity: sensor.amazfit_t_rex_3_sveglio_nella_notte
+            name: Sveglio
+          - entity: sensor.amazfit_t_rex_3_addormentato_alle
+            name: Addormentato
+            format: time
+          - entity: sensor.amazfit_t_rex_3_sveglia_alle
+            name: Sveglia
+            format: time
+      - type: history-graph
+        title: Battito e stress (24h)
+        hours_to_show: 24
+        entities:
+          - entity: sensor.amazfit_t_rex_3_frequenza_cardiaca
+          - entity: sensor.amazfit_t_rex_3_stress
+      - type: statistics-graph
+        title: Passi ultimi 30 giorni
+        days_to_show: 30
+        period: day
+        stat_types: [max]
+        chart_type: bar
+        entities:
+          - sensor.amazfit_t_rex_3_passi
+      - type: statistics-graph
+        title: Sonno ultimi 30 giorni (min)
+        days_to_show: 30
+        period: day
+        stat_types: [max]
+        chart_type: bar
+        entities:
+          - sensor.amazfit_t_rex_3_sonno_totale
+          - sensor.amazfit_t_rex_3_sonno_profondo
+          - sensor.amazfit_t_rex_3_sonno_rem
+      - type: entities
+        title: Stato
+        entities:
+          - entity: sensor.amazfit_t_rex_3_ultima_sincronizzazione
+            name: Ultima sync dell'app Zepp

@@ -1,0 +1,24 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zepp Health",
+        "description": "Use the email and password of your Zepp (Amazfit) account.",
+        "data": {"email": "Email", "password": "Password"}
+      },
+      "reauth_confirm": {
+        "title": "Zepp Health",
+        "description": "The Zepp login has expired: enter your credentials again.",
+        "data": {"email": "Email", "password": "Password"}
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid email or password (or account using Google/Apple login).",
+      "cannot_connect": "Unable to reach the Zepp cloud (it may be rate limiting: retry in a few minutes)."
+    },
+    "abort": {
+      "already_configured": "This account is already configured.",
+      "reauth_successful": "Login updated."
+    }
+  }
+}
