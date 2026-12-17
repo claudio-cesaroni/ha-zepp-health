@@ -4,6 +4,8 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Any
 
+import logging
+
 import voluptuous as vol
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
@@ -12,20 +14,30 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .api import ZeppApi, ZeppApiError, ZeppAuthError
 from .const import CONF_API_BASE, CONF_APP_TOKEN, CONF_USER_ID, DOMAIN
 
+_LOGGER = logging.getLogger(__name__)
+
 SCHEMA = vol.Schema({vol.Required(CONF_EMAIL): str, vol.Required(CONF_PASSWORD): str})
 
 
 class ZeppConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
+    _detail = ""
+
     async def _try_login(self, email: str, password: str) -> tuple[ZeppApi | None, str | None]:
         api = ZeppApi(async_get_clientsession(self.hass))
         try:
             await api.login(email, password)
-        except ZeppAuthError:
+        except ZeppAuthError as e:
+            self._detail = str(e)
             return None, "invalid_auth"
-        except ZeppApiError:
+        except ZeppApiError as e:
+            self._detail = str(e)
             return None, "cannot_connect"
+        except Exception as e:  # noqa: BLE001
+            _LOGGER.exception("Errore inatteso nel login Zepp")
+            self._detail = f"{type(e).__name__}: {e}"
+            return None, "unknown"
         return api, None
 
     def _data(self, email, password, api: ZeppApi) -> dict:
@@ -43,7 +55,8 @@ class ZeppConfigFlow(ConfigFlow, domain=DOMAIN):
                 return self.async_create_entry(
                     title=f"Zepp {email}", data=self._data(email, user_input[CONF_PASSWORD], api))
             errors["base"] = err
-        return self.async_show_form(step_id="user", data_schema=SCHEMA, errors=errors)
+        return self.async_show_form(step_id="user", data_schema=SCHEMA, errors=errors,
+                                    description_placeholders={"detail": self._detail})
 
     async def async_step_reauth(self, entry_data: Mapping[str, Any]) -> ConfigFlowResult:
         return await self.async_step_reauth_confirm()
@@ -60,4 +73,4 @@ class ZeppConfigFlow(ConfigFlow, domain=DOMAIN):
         return self.async_show_form(
             step_id="reauth_confirm",
             data_schema=self.add_suggested_values_to_schema(SCHEMA, {CONF_EMAIL: entry.data.get(CONF_EMAIL)}),
-            errors=errors)
+            errors=errors, description_placeholders={"detail": self._detail})

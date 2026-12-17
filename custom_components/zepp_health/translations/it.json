@@ -4,17 +4,24 @@
       "user": {
         "title": "Zepp Health",
         "description": "Usa email e password del tuo account Zepp (Amazfit).",
-        "data": {"email": "Email", "password": "Password"}
+        "data": {
+          "email": "Email",
+          "password": "Password"
+        }
       },
       "reauth_confirm": {
         "title": "Zepp Health",
         "description": "Il login Zepp è scaduto: reinserisci le credenziali.",
-        "data": {"email": "Email", "password": "Password"}
+        "data": {
+          "email": "Email",
+          "password": "Password"
+        }
       }
     },
     "error": {
-      "invalid_auth": "Email o password errate (oppure account con login Google/Apple).",
-      "cannot_connect": "Impossibile raggiungere il cloud Zepp (può essere un blocco temporaneo: riprova tra qualche minuto)."
+      "invalid_auth": "Email o password errate, oppure account con login Google/Apple. Dettaglio: {detail}",
+      "cannot_connect": "Login Zepp non riuscito. Dettaglio: {detail}",
+      "unknown": "Errore inatteso. Dettaglio: {detail}"
     },
     "abort": {
       "already_configured": "Questo account è già configurato.",
